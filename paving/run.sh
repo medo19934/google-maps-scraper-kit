@@ -9,7 +9,8 @@ while read -r name st lat lon; do
       --keyword "parking lot maintenance" --keyword "line striping contractor" --keyword "commercial asphalt paving" \
       --depth 5 --country us --max-time 1800 --has-phone --min-reviews 5 --no-socials \
       --fields "title,phone,emails,website,category,categories,address,review_count,place_id" \
-      --out "paving/parts/${name}_${st}.csv" 2>&1 | tr '\r' '\n' | grep -E "✓ Done|✗|unusual|Incomplete" | head -2 | tr '\n' ' ')
+      --out "paving/parts/${name}_${st}.tmp.csv" 2>&1 | tr '\r' '\n' | grep -E "✓ Done|emails found|✗|unusual|Incomplete" | tr '\n' ' ')
+  [ -e "paving/parts/${name}_${st}.tmp.csv" ] && echo "$r" | grep -q "emails found" && mv "paving/parts/${name}_${st}.tmp.csv" "paving/parts/${name}_${st}.csv"
   echo "$(date +%H:%M) ${name}_${st}: $r"
   if echo "$r" | grep -q "unusual"; then echo "BLOCKED - pausing 20 min"; sleep 1200; fi
 done < paving/cities.txt

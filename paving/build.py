@@ -28,7 +28,7 @@ def norm(s):
 
 rows, seen = [], set()
 drop = Counter()
-for fn in sorted(glob.glob("paving/parts/*.csv")):
+for fn in sorted([p for p in glob.glob("paving/parts/*.csv") if not p.endswith(".tmp.csv")]):
     fstate = os.path.basename(fn).rsplit("_", 1)[1][:2]
     with open(fn, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):

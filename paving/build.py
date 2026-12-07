@@ -30,7 +30,7 @@ rows, seen = [], set()
 drop = Counter()
 for fn in sorted([p for p in glob.glob("paving/parts/*.csv") if not p.endswith(".tmp.csv")]):
     fstate = os.path.basename(fn).rsplit("_", 1)[1][:2]
-    with open(fn, newline="", encoding="utf-8") as f:
+    with open(fn, newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             key = r.get("place_id") or norm(r.get("title")) + re.sub(r"\D", "", r.get("phone") or "")
             if key in seen:
@@ -62,7 +62,7 @@ for r in rows:
     states_by["n" + r["_n"]].add(r["State"]); states_by["d" + r["_d"]].add(r["State"])
 final = []
 for r in rows:
-    if len(states_by["n" + r["_n"]]) >= 4 or (r["_d"] and len(states_by["d" + r["_d"]]) >= 4):
+    if (r["_n"] and len(states_by["n" + r["_n"]]) >= 4) or (r["_d"] and len(states_by["d" + r["_d"]]) >= 4):
         drop["national chain (4+ states)"] += 1; continue
     final.append(r)
 
